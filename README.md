@@ -382,4 +382,4 @@ When contacting support, include site URL, plan type, and a screenshot of **AppF
 
 ---
 
-© AppFolio Listifier Pro — [Suppor](https://products.asiandevs.com/)
+© AppFolio Listifier Pro — [Support](https://products.asiandevs.com/)
