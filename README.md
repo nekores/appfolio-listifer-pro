@@ -191,4 +191,195 @@ Reference for `[afsc_listings]` and `[afsc_slider]` attributes (click shortcodes
 
 ### About tab
 
-Plugin version
+Plugin version, feature list, and support links.
+
+### Pro tab
+
+License activation, [purchase link](https://products.asiandevs.com/appfolio-listifier/), billing, refresh/deactivate.
+
+---
+
+## Use on your website
+
+### Step 1 — Create a listings page
+
+Example structure:
+
+- **Home** — `[afsc_slider]` for featured rentals *(Pro)*
+- **Rentals / Properties** — `[afsc_listings]` full catalog
+- Optional: separate landing pages with different `limit` or `columns`
+
+### Step 2 — Add shortcodes
+
+**Block editor (Gutenberg):** Add a **Shortcode** block and paste the code.
+
+**Classic editor:** Paste directly into the page content.
+
+**Page builders:** Use a shortcode widget/module (Elementor, Divi, etc.). Multiple shortcodes on one page are supported.
+
+### Listings grid — `[afsc_listings]`
+
+Basic:
+
+```text
+[afsc_listings]
+```
+
+Examples:
+
+```text
+[afsc_listings limit="12" columns="3" show_filters="true"]
+[afsc_listings columns="2" show_filters="false"]
+[afsc_listings mode="iframe"]
+```
+
+| Attribute | Description | Default |
+|-----------|-------------|---------|
+| `limit` | Number of listings; `0` = all *(free caps at 6)* | From **Settings** |
+| `columns` | `1`–`4` | `3` |
+| `show_filters` | `true` / `false` | `true` (also respects Customize tab) |
+| `mode` | `modern` or `iframe` | From **Settings** |
+
+### Slider / carousel — `[afsc_slider]` *(Pro)*
+
+Basic:
+
+```text
+[afsc_slider]
+```
+
+Examples:
+
+```text
+[afsc_slider title="Featured Properties" subtitle="Browse our latest rentals"]
+[afsc_slider items="4" arrows="true" dots="true" autoplay="false" limit="10"]
+```
+
+| Attribute | Description | Default |
+|-----------|-------------|---------|
+| `title` | Heading | Slider tab |
+| `subtitle` | Subheading | Slider tab |
+| `limit` | Max listings in carousel; `0` = all | Settings limit |
+| `items` | Visible slides at once (`1`–`6`) | Slider tab |
+| `arrows` | Navigation arrows | Slider tab |
+| `dots` | Pagination dots | Slider tab |
+| `autoplay` | Auto-advance | Slider tab |
+| `mode` | Usually `modern`; iframe shows a notice + embed | Settings |
+
+### Visitor experience
+
+1. Page loads → plugin fetches listings from your AppFolio URL.
+2. Visitors filter the grid or open a listing for photos, details, and map/WhatsApp.
+3. URLs and content stay on **your** WordPress site (better for branding and SEO than sending users only to AppFolio).
+
+---
+
+## WhatsApp integration
+
+1. **AppFolio → Button**
+2. Choose **WhatsApp Button**
+3. Enter **WhatsApp Number** with country code (e.g. `+14155551234`)
+4. **Save Settings**
+
+On each listing detail page, visitors see a WhatsApp button. The message is pre-filled with property name, rent, and link. Works on mobile and desktop (opens WhatsApp Web or the app).
+
+No WhatsApp API key is required—only your business number.
+
+---
+
+## Google Maps
+
+*(Pro + Google Cloud setup)*
+
+1. Create a [Google Maps Platform](https://developers.google.com/maps) project and enable **Maps JavaScript API**
+2. Create an API key (restrict by HTTP referrer to your domain for production)
+3. **AppFolio → Map** — paste the API key
+4. **AppFolio → Customize** — enable **Show map**
+5. **Save Settings**
+
+The map shows on **individual listing** detail views when a location is available in the listing data.
+
+---
+
+## SEO and listings
+
+- Publish listings on **your domain** with your theme, menus, and analytics.
+- Use clear page titles and meta descriptions in WordPress (Yoast, Rank Math, etc.) on your rentals page.
+- Shareable listing detail views help visitors and search engines find individual properties.
+- For broader SEO audits and strategy, see resources linked from [the product site](https://products.asiandevs.com/appfolio-listifier/).
+
+---
+
+## Security
+
+- The plugin connects to your **public AppFolio portal URL** to read listing data. It does **not** require AppFolio account passwords.
+- License keys are validated over HTTPS; do not share `AL-` keys publicly.
+
+---
+
+## FAQ
+
+**What is AppFolio Listifier?**  
+A WordPress plugin that embeds AppFolio listings on your site with modern layouts and optional Pro features.
+
+**Do I need AppFolio login credentials?**  
+No. Only your public portal URL (e.g. `https://yourcompany.appfolio.com`).
+
+**What URL format should I use?**  
+The same URL you use for public rental listings on AppFolio.
+
+**Can I use Google Maps?**  
+Yes on **Pro**, after you add a Google Maps API key in **AppFolio → Map**.
+
+**Does WhatsApp work on every listing?**  
+The button appears on listing **detail** views when WhatsApp mode is enabled and a number is saved.
+
+**How do I display listings?**  
+Configure the plugin, then add `[afsc_listings]` or `[afsc_slider]` to a page.
+
+**What if Modern mode breaks?**  
+Switch **Display mode** to **Iframe** in Settings, or use `[afsc_listings mode="iframe"]`.
+
+**Does this work with all AppFolio accounts?**  
+It requires a publicly accessible AppFolio listings page.
+
+---
+
+## Troubleshooting
+
+| Issue | Check |
+|-------|--------|
+| “AppFolio URL is not configured” | **Settings → AppFolio URL** |
+| Only 6 listings | Activate **Pro** or raise limit after activation |
+| Slider shows upgrade box | Activate Pro; use **Modern** mode |
+| Map disabled | Pro license + API key on **Map** tab + **Show map** on Customize |
+| Empty or broken grid | URL correct and publicly reachable; try iframe mode |
+| License errors | See [Activate your license](#activate-your-license) |
+
+When contacting support, include site URL, plan type, and a screenshot of **AppFolio → Pro** (mask most of the license key if you prefer).
+
+**Current plugin version: 1.0.11**
+
+---
+
+## Changelog
+
+### Version 1.0.11 — December 31, 2026
+
+- **Improved SEO standards:** Enhanced SEO-related standards and listing structure.
+- **Improved UI/UX:** Improved the user interface and overall user experience for smoother navigation and better usability.
+- **Optimized data loading:** Improved data-loading performance for a smoother and more efficient listing experience.
+- **General improvements:** Additional refinements, optimizations, and stability improvements.
+
+---
+
+## Support
+
+| Channel | Link |
+|---------|------|
+| Product & pricing | [products.asiandevs.com/appfolio-listifier](https://products.asiandevs.com/appfolio-listifier/) |
+| Email | contact@asiandevs.com (or the address in your purchase email) |
+
+---
+
+© AppFolio Listifier Pro — [Suppor](https://products.asiandevs.com/)
