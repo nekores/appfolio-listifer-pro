@@ -2,7 +2,7 @@
 
 **AppFolio Listifier Pro** is a WordPress plugin that displays your **AppFolio** property listings on your own website with a modern grid, filters, detail pages, optional slider, Google Maps, and WhatsApp contact buttons. Listings are loaded from your public AppFolio portal URL—no AppFolio login credentials are stored in WordPress.
 
-**Current Version:** 1.0.12
+**Current Version:** 1.1.13
 
 **Purchase Pro:** AppFolio Listifier Pro
 
@@ -367,11 +367,12 @@ It requires a publicly accessible AppFolio listings page.
 | Slider shows upgrade box         | Activate Pro; use **Modern** mode                                |
 | Map disabled                     | Pro license + API key on **Map** tab + **Show map** on Customize |
 | Empty or broken grid             | URL correct and publicly reachable; try iframe mode              |
+| Listing **Details** won’t open; console: `Cannot read properties of undefined (reading 'ajax')` | Not a LiteSpeed issue — fixed in **1.1.13** (see Changelog). Update the plugin, redeploy `js/main.js` if you patch files manually, then **purge LiteSpeed Cache** so an old combined/minified `main.js` is not served. Keep `wp-admin/admin-ajax.php` excluded (see LiteSpeed section). If it still fails, use the browser **Network** tab on the detail request and contact support with that info. |
 | License errors                   | See Activate your license                                        |
 
 When contacting support, include site URL, plan type, and a screenshot of **AppFolio → Pro** (mask most of the license key if you prefer).
 
-**Current plugin version: 1.0.12**
+**Current plugin version: 1.1.13**
 
 ---
 
@@ -399,17 +400,23 @@ Add the following exclusions where supported:
 - Replace `/listings/` with your actual listings page URI.
 - If your LiteSpeed Cache version supports query-string exclusions, consider excluding the `action` parameter.
 - Save your settings and purge the LiteSpeed Cache after making changes.
+- After any plugin update that changes JavaScript (e.g. **1.1.13** `js/main.js`), **purge LiteSpeed Cache** again. Otherwise LiteSpeed may keep serving an old combined or minified `main.js` and listing **Details** can stay broken even though the fix is installed.
 
-**Note:** These are recommended troubleshooting settings, not mandatory settings for every installation. Verify that listings, filters, and AJAX loading work correctly after changing cache settings.
+**Note:** These are recommended troubleshooting settings, not mandatory settings for every installation. With **1.1.13** or newer, listing details should work with caching enabled as long as `admin-ajax.php` stays excluded as above. Verify that listings, filters, and AJAX loading work correctly after changing cache settings.
 
 ---
 
 ## Changelog
 
-### Version 1.0.12 — January 1, 2027
+### Version 1.1.13 — January 1, 2027
+
+- **Fixed listing details (jQuery):** Opening **Details** could fail with a console error like `Cannot read properties of undefined (reading 'ajax')`. That came from the **1.1.12** front-end change, not from LiteSpeed Cache. WordPress loads jQuery in **noConflict** mode, so `$` is not global. `listings.js` receives `$` inside `jQuery(document).ready(function($) { … })`, but `main.js` runs as a plain IIFE and was calling `$.ajax`, so `$` was undefined. **`afscLoadListingDetail`** now uses **`global.jQuery`** (with a guard if jQuery is missing) before any AJAX calls.
+- **Deploy note:** Install plugin **1.1.13** (or redeploy `js/main.js` from that release), then purge LiteSpeed Cache so visitors do not get an outdated combined/minified `main.js`.
+
+### Version 1.1.12 — January 1, 2027
 
 - **Improved loading:** Improved loading performance for a smoother and more reliable listing experience.
-- **Fixed reported issues:** Addressed reported issues and bugs to improve plugin stability and overall reliability.
+- **Front-end updates:** Refinements to listing UI scripts (superseded by **1.1.13** for the jQuery/details fix above).
 
 ### Version 1.0.11 — December 31, 2026
 
